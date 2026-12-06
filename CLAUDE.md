@@ -1,13 +1,14 @@
 # CLAUDE.md — Generator Studio
 
-Laravel 13 uygulaması (PHP 8.4-FPM + nginx, Docker Compose). Canlı adres: `https://nfc.carimatik.com.tr`. İçinde QR kod üretici (PNG/SVG), kayıtlı QR tasarımları ve logo yükleme (yalnız yönetici), Google yorum araması, Instagram takip bağlantısı ve NFC bağlantı projeleri (`LinkProject`, Sanctum API) bulunur. Filament 5 yönetim paneli (`/admin`): `QrDesigns` sayfası ve `LinkProjects` kaynağı.
+Laravel 13 uygulaması (PHP 8.4-FPM + nginx, Docker Compose). Canlı adres: `https://nfc.carimatik.com.tr`. İçinde QR kod üretici (PNG/SVG), kayıtlı QR tasarımları ve logo yükleme (yalnız yönetici), Google yorum araması, Instagram takip bağlantısı ve NFC bağlantı projeleri (`LinkProject`, Sanctum API), WiFi QR, UTM oluşturucu ve NFC işletme/kart envanteri (`Business`, `NfcCard`, yazma/doğrulama akışı) bulunur. Filament 5 yönetim paneli (`/admin`): `QrDesigns` sayfası ve `LinkProjects` kaynağı.
 
 ## Konum
 
 - **Bu dizin geliştirme kopyasıdır:** `/opt/generator-studio-dev` (compose adı `generator-studio-dev`; `./` → konteyner `/var/www/html`). **Canlı kurulum** `/opt/generator-studio` içindedir; oradaki dosyalara dokunma.
-- **Git deposu yok.** Yedek düzeni dosya adı soneki ile: `*.backup-YYYYMMDD-HHMMSS` (örn. `routes/web.php.backup-…`, `app/Models/User.php.before-admin`). Bir dosyayı büyük ölçüde değiştirmeden önce bu düzende yedeğini al.
+- **Git:** Bu dizin (dev) git deposu, uzak `origin` (GitHub `SHapeloglu/nfc`). Çalışma dalı `feature/integration` (`origin/feature/integration` ile eşit; `main`'den 11 commit ileride). PR #1 (CI'lı) gerçek Android+NTAG testinden sonra Ready/merge edilir. NFC kart API'si ve PC köprüsü değişiklikleri (`NfcCardListController`, `routes/api.php`, `nfc-studio` köprü bölümü, `NfcCardApiTest`) henüz commit edilmedi. **Canlı `/opt/generator-studio` git deposu değildir** (`.git` yok); karşılaştırma yalnız dosya diff'iyle yapılır. Yedek düzeni dosya adı soneki ile: `*.backup-YYYYMMDD-HHMMSS` (örn. `routes/web.php.backup-…`, `app/Models/User.php.before-admin`). Bir dosyayı büyük ölçüde değiştirmeden önce bu düzende yedeğini al.
 - Dev konteynerleri: `generator-studio-dev-app` (PHP-FPM, `healthy`), `generator-studio-dev-web` (nginx, `127.0.0.1:18087 → 80`). Canlı: `generator-studio-app` / `generator-studio-web` (`127.0.0.1:18085`).
-- Dev, canlıdan **ayrı veritabanı** kullanır; `APP_ENV=local`, `APP_DEBUG=true`. Host nginx sitesi (`/etc/nginx/sites-available/nfc-generator`) yalnız canlı içindir.
+- Dev, canlıdan **ayrı veritabanı** kullanır; `APP_ENV=local`, `APP_DEBUG=false` (2026-11-12). Canlı host nginx sitesi `/etc/nginx/sites-available/nfc-generator`; dev için ayrı bir host nginx sitesi vardır (`generator-studio-dev.powerbi.com.tr`).
+- Dev, `https://generator-studio-dev.powerbi.com.tr` üzerinden host nginx (→ `18087`) ile açılır; **basic auth** (`/etc/nginx/.htpasswd-generator-dev`, kullanıcı `dev`) ile korunur. `APP_DEBUG=false`. Parola sunucuda `/root/generator-studio-dev-basic-auth.txt` (600) içinde; repoya yazılmaz.
 - Host'ta PHP kurulu değil; `php`/`artisan`/`vendor/bin/pint` komutları `docker exec generator-studio-dev-app …` ile çalışır.
 
 ## Çalıştırma
@@ -22,7 +23,7 @@ curl -i http://127.0.0.1:18087/up
 
 ## Testler
 
-`docker exec generator-studio-dev-app php artisan test --compact` — `phpunit.xml` SQLite `:memory:` kullanır, dev PostgreSQL'e dokunmaz (`LazilyRefreshDatabase`). Yönetici kullanıcı: `User::factory()->admin()`. Dış HTTP `Http::preventStrayRequests()` + `Http::fake()` ile kapatılır; dosya testlerinde `Storage::fake('local')`. API testlerinde `Sanctum::actingAs` yerine gerçek token (`createToken`) kullan: rota `PersonalAccessToken` bekler. PHP dosyası değiştirince `docker exec generator-studio-dev-app vendor/bin/pint --dirty --format agent`.
+`docker exec generator-studio-dev-app php artisan test --compact` (244 test, 2026-11-11) — `phpunit.xml` SQLite `:memory:` kullanır, dev PostgreSQL'e dokunmaz (`LazilyRefreshDatabase`). Yönetici kullanıcı: `User::factory()->admin()`. Dış HTTP `Http::preventStrayRequests()` + `Http::fake()` ile kapatılır; dosya testlerinde `Storage::fake('local')`. API testlerinde `Sanctum::actingAs` yerine gerçek token (`createToken`) kullan: rota `PersonalAccessToken` bekler. PHP dosyası değiştirince `docker exec generator-studio-dev-app vendor/bin/pint --dirty --format agent`.
 
 ## Proje md dosyaları
 
@@ -33,9 +34,9 @@ curl -i http://127.0.0.1:18087/up
 - PHP `^8.3` (imaj `php:8.4-fpm-bookworm`), Laravel `^13.17`, Filament `^5.0`, `endroid/qr-code ^6.1`.
 - Veritabanı: ortak PostgreSQL (`postgres-ortak`, veritabanı `generator_studio`, ağ `ortak-db`).
 - Kuyruk `sync`, önbellek `file`, mail `log`, dosya diski `local` (logolar `storage/app/private`).
-- Rotalar (`routes/web.php`): `/`, `/qr`, `/google-yorum`, `/instagram-takip` herkese açık; `/qr/generate` 30 istek/dk; `/qr/designs` GET/POST yönetici kontrolü denetleyicide (`abort_unless is_admin`); `/qr/logos`, `/google-yorum/ara`, `/baglantilar/kaydet`, `/nfc-studio` `auth` + `is_admin`.
-- API (`routes/api.php`): `GET /api/nfc/projects` — `auth:sanctum`, token yetkisi `nfc:read`, `is_admin`, 30 istek/dk.
-- Migration'lar: `users.is_admin`, `qr_designs` (2026-10-22), `link_projects`, `personal_access_tokens` (2026-10-25).
+- Rotalar (`routes/web.php`): `/`, `/qr`, `/google-yorum`, `/instagram-takip`, `/wifi-qr`, `/utm-builder` herkese açık; `/qr/generate` ve `/wifi-qr/generate` 30 istek/dk; `/qr/designs` GET/POST yönetici kontrolü denetleyicide (`abort_unless is_admin`); `/qr/logos`, `/google-yorum/ara`, `/baglantilar/kaydet`, `/nfc-studio` `auth` + `is_admin`; `/nfc/cards/{card}/written|verified` `auth` + `is_admin` (denetleyicide) + 30/dk.
+- API (`routes/api.php`): `GET /api/nfc/projects` ve `GET /api/nfc/cards` — `auth:sanctum`, token yetkisi `nfc:read`, `is_admin`, 30 istek/dk. `POST /api/nfc/cards/{card}/written|verified` — `auth:sanctum`, `nfc:write`, `is_admin`, 30 istek/dk.
+- Migration'lar: `users.is_admin`, `qr_designs` (2026-10-22), `link_projects`, `personal_access_tokens` (2026-10-25), `link_projects.url_hash`, `businesses`, `nfc_cards` (2026-10-26; dev ve canlıda uygulandı).
 - Oturumsuz kullanıcı `auth` korumalı web rotasına girince `/admin/login`'e yönlendirilir (`bootstrap/app.php` `redirectGuestsTo`; `login` adlı rota yoktur).
 
 ## Kurallar
