@@ -48,3 +48,7 @@ Thumbs.db
 *.save
 *.swp
 *~
+*.yedek-*
+*.yedek
+__pycache__/
+venv/
