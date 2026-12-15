@@ -2,6 +2,16 @@
 
 Bu dosya `/opt/generator-studio-dev` geliştirme kopyası içindir. Canlı kopyanın (`/opt/generator-studio`) günlüğü ayrıdır.
 
+## 2026-12-15 (md denetimi)
+
+**Yapılanlar:**
+- Git geçmişi okundu: son commit `dea1b49` (2026-12-06, PR #2 birleştirmesi); 2026-11-12 `de2931d` (NFC kart API'si + PC köprüsü) ve `f9b39ee` (dev erişim kısıtı) commit edilmiş. Çalışma ağacı temiz (yalnız izlenmeyen `README.md.yedek-20261111`). Önceki md'lerdeki "NFC kart API'si commit edilmedi" notu eskiydi; `CLAUDE.md`, `README.md`, `task.md` düzeltildi.
+- Dev konteynerleri `generator-studio-dev-app/web` Exited (0), durma 2026-12-13 22:28 UTC, `18087` dinlenmiyor (canlı konteynerlerle birlikte durmuş). Yeniden başlatılmadı.
+
+**Doğrulanamayanlar:** PR #1'in GitHub durumu (`gh` yetkisi yok); 244 test ve migration durumu (konteyner kapalı, bugün çalıştırılmadı).
+
+**Sıradaki adım:** Konteynerlerin açılıp açılmayacağı (kullanıcı); PR #1 için Android+NTAG testi.
+
 ---
 
 ## 2026-10-27

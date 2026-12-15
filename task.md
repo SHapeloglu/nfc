@@ -1,18 +1,20 @@
 # task.md — Generator Studio (dev) Görevler
 
-Bu dosya `/opt/generator-studio-dev` içindir. Son güncelleme: 2026-11-11 (canlı ve dev durumu karşılaştırıldı).
+Bu dosya `/opt/generator-studio-dev` içindir. Son güncelleme: 2026-12-15 (git geçmişi ve konteyner durumu doğrulandı).
 
 ## 🔜 Sıradaki
 
 - [x] **Dev erişimi (2026-11-12)** — nginx basic auth eklendi (yetkisiz 401, doğru parola 200); `APP_DEBUG=false`. Eski `.env` ve nginx yedekleri `*.backup-20261112-*` ile duruyor.
-- [ ] **NFC kart API ve kart yazma değişiklikleri commit edilmedi** — `feature/integration` dalında, `origin/feature/integration` ile eşit. Değişmemiş dosyalar: `routes/api.php` (`GET /api/nfc/cards`, `POST …/written|verified` uçları), `resources/views/generators/nfc-studio.blade.php` (PC köprüsü bölümü), `README.md`, untracked `app/Http/Controllers/NfcCardListController.php` ve `tests/Feature/Http/Controllers/NfcCardApiTest.php`. Canlıda aynı uçlar var; dev'deki start/stop düğmeleri canlıda yok. Commit ve PR kararı kullanıcıda.
+- [x] **NFC kart API ve kart yazma değişiklikleri commit edildi (2026-12-15 KAPANDI)** — `de2931d` (2026-11-12) ile commit, PR #2 2026-12-06'da `feature/integration`'a birleşti (`dea1b49`); `NfcCardListController` ve `NfcCardApiTest` artık git'te izleniyor. Çalışma ağacı temiz.
 - [ ] **Canlı ile dev arasındaki fark** — canlıda `bridgeStartButton` yok (dev'de var). Canlıya aktarım yalnız kullanıcı onayıyla yapılır.
 - [ ] **Telefon ve PC istemcileri test edilecek** — Android APK (`nfc-yazici-usb-debug.apk`, USB host, ACR122U) ve Windows `NfcYazici.exe`: mod seçimi, token girişi, okuma ve yazma. İstemciler bu repoda değil (`~/nfc-android`, `C:\Users\yeliz\nfc-pc`).
-- [ ] **PR #1 (`feature/integration`)** — CLAUDE.md'ye göre gerçek Android+NTAG testinden sonra Ready/merge edilecek.
+- [ ] **PR #1 (`feature/integration`)** — durumu 2026-12-15'te doğrulanamadı (`gh` yetkisi yok); CLAUDE.md'ye göre gerçek Android+NTAG testinden sonra Ready/merge edilecek.
 - [x] **`/qr/generate` uzun içerik** — kapasite aşımı artık 422 (`QrGeneratorController`), `QrGeneratorControllerTest` 15/15 geçiyor (2026-11-12). Eski 500 notu kapandı.
 - [ ] **`.env` yedeği gitignore'da değil** — `.gitignore` yalnız `.env.backup` içeriyor; `.env.backup*` deseni eklenmeli (onay gerekir). Dosya içeriği okunmadı.
 - [ ] **Yedek dosyaları dizinde** — `*.backup-*`, `*.before-*`, `*.bak*` dosyaları ağaçta duruyor; `README.md.yedek-20261111` de git'e girmemiş. Silme veya taşıma kararı kullanıcıda.
 - [ ] **Boost talimatı** — `CLAUDE.md` sonundaki `<laravel-boost-guidelines>` bloğu korunuyor; `laravel/boost` `composer.json` `require-dev` içinde. Kurulum/kaldırma kararı kullanıcıda.
+
+- [ ] **Dev konteynerleri durmuş (2026-12-15)** — `generator-studio-dev-app/web` Exited (0), durma 2026-12-13 22:28 UTC; `18087` dinlenmiyor. Neden belirsiz (elle durdurma görünüyor); açılış kullanıcı kararı. Testler/migration durumu bu yüzden bugün yeniden çalıştırılmadı.
 
 ## 🚧 Devam Eden
 
@@ -20,6 +22,8 @@ Bu dosya `/opt/generator-studio-dev` içindir. Son güncelleme: 2026-11-11 (canl
 - [ ] **QR tasarım yönetimi** (Filament `QrDesigns` + `/qr/designs`) — silme ve yeniden adlandırma yok; ayrıntı `backlog.md`.
 
 ## ✅ Tamamlanan
+
+- [x] 2026-12-06 — PR #2 (`feature/nfc-card-api`) `feature/integration`'a birleşti (`dea1b49`). 2026-11-12 `de2931d` NFC kart API/PC köprüsü, `f9b39ee` dev erişim kısıtı commit'leri.
 
 - [x] 2026-11-11 — Md dosyaları (`CLAUDE.md`, `README.md`, `architect.md`, `backlog.md`, `session.md`, `task.md`) dev kopyasındaki kodla karşılaştırılarak güncellendi.
 - [x] 2026-11-11 — Dev test paketi: 244 test geçiyor (831 doğrulama).
