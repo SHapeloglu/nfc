@@ -1,12 +1,13 @@
 # task.md — Generator Studio (dev) Görevler
 
-Bu dosya `/opt/generator-studio-dev` içindir. Son güncelleme: 2026-12-15 (git geçmişi ve konteyner durumu doğrulandı).
+Bu dosya `/opt/generator-studio-dev` içindir. Son güncelleme: 2026-12-17 (konteynerler açıldı, dev testleri 244 geçti, git durumu doğrulandı).
 
 ## 🔜 Sıradaki
 
 - [x] **Dev erişimi (2026-11-12)** — nginx basic auth eklendi (yetkisiz 401, doğru parola 200); `APP_DEBUG=false`. Eski `.env` ve nginx yedekleri `*.backup-20261112-*` ile duruyor.
 - [x] **NFC kart API ve kart yazma değişiklikleri commit edildi (2026-12-15 KAPANDI)** — `de2931d` (2026-11-12) ile commit, PR #2 2026-12-06'da `feature/integration`'a birleşti (`dea1b49`); `NfcCardListController` ve `NfcCardApiTest` artık git'te izleniyor. Çalışma ağacı temiz.
 - [ ] **Canlı ile dev arasındaki fark** — canlıda `bridgeStartButton` yok (dev'de var). Canlıya aktarım yalnız kullanıcı onayıyla yapılır.
+- [ ] **Dev `.env` `APP_URL` portu** — `APP_URL=http://127.0.0.1:18086` (18086 `/opt/ipad1vnc` projesine ait). `18087` olmalı; değişiklik kullanıcı onayıyla yapılır.
 - [ ] **Telefon ve PC istemcileri test edilecek** — Android APK (`nfc-yazici-usb-debug.apk`, USB host, ACR122U) ve Windows `NfcYazici.exe`: mod seçimi, token girişi, okuma ve yazma. İstemciler bu repoda değil (`~/nfc-android`, `C:\Users\yeliz\nfc-pc`).
 - [ ] **PR #1 (`feature/integration` → `main`)** — GitHub'da açık taslak (2026-12-15 doğrulandı); gerçek Android+NTAG testinden sonra Ready/merge edilecek.
 - [x] **`/qr/generate` uzun içerik** — kapasite aşımı artık 422 (`QrGeneratorController`), `QrGeneratorControllerTest` 15/15 geçiyor (2026-11-12). Eski 500 notu kapandı.
@@ -18,7 +19,7 @@ Bu dosya `/opt/generator-studio-dev` içindir. Son güncelleme: 2026-12-15 (git 
 
 ## 🚧 Devam Eden
 
-- [ ] **NFC kart envanteri ve yazma/doğrulama akışı** — `Business`, `NfcCard`, Filament `Businesses` ve `NfcCards` kaynakları, `POST /nfc/cards/{card}/written|verified` (web ve API). Dev'de testli (244 test geçiyor); canlıya uygulanmış (migration batch 6). Commit ve PR bekliyor.
+- [ ] **NFC kart envanteri ve yazma/doğrulama akışı** — `Business`, `NfcCard`, Filament `Businesses` ve `NfcCards` kaynakları, `POST /nfc/cards/{card}/written|verified` (web ve API). Dev'de testli (244 test geçiyor); canlıya uygulanmış (migration batch 6). PR #2 ile `feature/integration`'a birleşti (2026-12-06).
 - [ ] **QR tasarım yönetimi** (Filament `QrDesigns` + `/qr/designs`) — silme ve yeniden adlandırma yok; ayrıntı `backlog.md`.
 
 ## ✅ Tamamlanan

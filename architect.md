@@ -72,7 +72,7 @@ Yetki modeli tek bayraktır: `users.is_admin`. Kullanıcıya ait tüm sorgular `
 - Tablolar: `users` (+`is_admin`), `cache`, `jobs`, `qr_designs`, `link_projects` (+`url_hash`), `personal_access_tokens`, `businesses`, `nfc_cards`.
 - `qr_designs`, `link_projects`, `businesses`, `nfc_cards`: `user_id` yabancı anahtar (`cascadeOnDelete`).
 - Benzersizlik: `link_projects` için `(user_id, type, url_hash)`, `nfc_cards` için `(user_id, tag_uid)`. Boş UID `NULL` saklanır, böylece benzersiz indeks boş değerleri çakıştırmaz.
-- Migration durumu (2026-11-11): dev'de 10 migration çalışmış. Canlıda aynı 10 migration uygulanmış.
+- Migration durumu (2026-12-17): dev'de 10 migration çalışmış (hepsi `Ran`). Canlıda aynı 10 migration uygulanmış.
 
 ## Çalışma ortamı kararları
 
