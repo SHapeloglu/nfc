@@ -14,7 +14,7 @@ Bu dosya `/opt/generator-studio-dev` içindir. Son güncelleme: 2026-12-15 (git 
 - [ ] **Yedek dosyaları dizinde** — `*.backup-*`, `*.before-*`, `*.bak*` dosyaları ağaçta duruyor; `README.md.yedek-20261111` de git'e girmemiş. Silme veya taşıma kararı kullanıcıda.
 - [ ] **Boost talimatı** — `CLAUDE.md` sonundaki `<laravel-boost-guidelines>` bloğu korunuyor; `laravel/boost` `composer.json` `require-dev` içinde. Kurulum/kaldırma kararı kullanıcıda.
 
-- [ ] **CANLI 502 — konteynerler durmuş (2026-12-15)** — `generator-studio-app/web` Exited (0), durma 2026-12-13 22:30 UTC; `https://nfc.carimatik.com.tr` 502. Dev de aynı anda (22:28 UTC) durmuş. Sebep bilinmiyor (temiz durdurma, çökme değil). Açma kararı ve onayı kullanıcıda.
+- [x] **Canlı 502 kapandı (2026-12-17)** — konteynerler kullanıcı onayıyla `docker compose up -d` ile açıldı; `https://nfc.carimatik.com.tr` 200, dev `18087/up` 200. Durdurma sebebi bilinmiyor (13 Aralık 22:28–22:30 UTC, temiz durdurma).
 
 ## 🚧 Devam Eden
 
