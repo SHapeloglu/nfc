@@ -2,6 +2,21 @@
 
 Bu dosya `/opt/generator-studio-dev` geliştirme kopyası içindir. Canlı kopyanın (`/opt/generator-studio`) günlüğü ayrıdır.
 
+## 2026-12-17 (canlı 502 ve md denetimi)
+
+**Yapılanlar:**
+- Kullanıcı onayıyla `docker compose up -d` (canlı ve dev). Canlı `https://nfc.carimatik.com.tr` 200, dev `18087/up` 200. Konteynerler healthy.
+- Dev test paketi: 244 test geçti (831 doğrulama, 12 sn).
+- Md denetimi: `README`, `CLAUDE`, `architect`, `task` içindeki eski commit, konteyner ve PR bilgileri düzeltildi.
+
+**Bulgular:**
+- Dev `.env` içinde `APP_URL=http://127.0.0.1:18086` (eski port; 18086 `/opt/ipad1vnc`'ye ait). Düzeltme kullanıcı onayı bekliyor.
+- GitHub `main` (`5c1ee86`) md dosyaları eski; `feature/integration` güncel.
+
+**Sıradaki adım:** `APP_URL` kararı; PR #1 için Android+NTAG testi.
+
+---
+
 ## 2026-12-15 (md denetimi)
 
 **Yapılanlar:**
