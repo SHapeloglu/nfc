@@ -1,6 +1,6 @@
 # architect.md — Generator Studio (dev) Mimarisi
 
-Laravel 13 + Filament 5 uygulaması; PHP-FPM ve nginx ayrı konteynerlerde, veritabanı ortak PostgreSQL sunucusu. Bu dosya `/opt/generator-studio-dev` geliştirme kopyasını anlatır (son kontrol: 2026-11-11).
+Laravel 13 + Filament 5 uygulaması; PHP-FPM ve nginx ayrı konteynerlerde, veritabanı ortak PostgreSQL sunucusu. Bu dosya `/opt/generator-studio-dev` geliştirme kopyasını anlatır (son kontrol: 2026-12-15).
 
 ## Bileşenler
 
@@ -76,7 +76,7 @@ Yetki modeli tek bayraktır: `users.is_admin`. Kullanıcıya ait tüm sorgular `
 
 ## Çalışma ortamı kararları
 
-- Dev: `APP_ENV=local`, `APP_DEBUG=true`. Canlıda HTTPS `AppServiceProvider` ile `production` ortamında zorlanır.
+- Dev: `APP_ENV=local`, `APP_DEBUG=false` (2026-11-12). Canlıda HTTPS `AppServiceProvider` ile `production` ortamında zorlanır.
 - Kuyruk `sync`, önbellek `file`, oturum `file`, mail `log`.
 - Kod bağlama: app'te yazılabilir, nginx'te salt okunur. Git deposu var (`feature/integration` dalı); canlı dizin git değildir, yedekler `*.backup-*` soneki ile tutulur.
 - Hata cevapları: `api/*` ve JSON bekleyen istekler JSON döner (`bootstrap/app.php`).

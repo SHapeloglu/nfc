@@ -39,6 +39,6 @@ Laravel `^13.17`, Filament `^5`, Sanctum `^4`, `endroid/qr-code ^6.1`. Kuyruk `s
 
 Dev kopyası https://generator-studio-dev.powerbi.com.tr adresinden (host nginx → `127.0.0.1:18087`) HTTPS ile açılır. 2026-11-12'den beri nginx basic auth ile korunuyor ve `APP_DEBUG=false`. Parola repoda değildir.
 
-Son commit: 2026-12-06 (`dea1b49`, PR #2 birleştirmesi: NFC kart API'si, PC köprüsü, dev erişim kısıtı; 2026-11-12 `f9b39ee`). Konteynerler 2026-12-15'te Exited (0) durumda (durma 2026-12-13 22:28 UTC). Modeller: `User`, `QrDesign`, `LinkProject`, `Business`, `NfcCard`.
+Son commit: 2026-12-06 (`dea1b49`, PR #2 birleştirmesi: NFC kart API'si, PC köprüsü, dev erişim kısıtı; 2026-11-12 `f9b39ee`). Konteynerler 2026-12-15'te Exited (0) durumda (dev 22:28, canlı 22:30 UTC, 2026-12-13). Canlı site 502 veriyor. Modeller: `User`, `QrDesign`, `LinkProject`, `Business`, `NfcCard`.
 
 _README 2026-11-11'de güncellendi (önceki sürüm: `README.md.yedek-20261111`)._

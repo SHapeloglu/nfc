@@ -6,11 +6,12 @@ Bu dosya `/opt/generator-studio-dev` geliştirme kopyası içindir. Canlı kopya
 
 **Yapılanlar:**
 - Git geçmişi okundu: son commit `dea1b49` (2026-12-06, PR #2 birleştirmesi); 2026-11-12 `de2931d` (NFC kart API'si + PC köprüsü) ve `f9b39ee` (dev erişim kısıtı) commit edilmiş. Çalışma ağacı temiz (yalnız izlenmeyen `README.md.yedek-20261111`). Önceki md'lerdeki "NFC kart API'si commit edilmedi" notu eskiydi; `CLAUDE.md`, `README.md`, `task.md` düzeltildi.
-- Dev konteynerleri `generator-studio-dev-app/web` Exited (0), durma 2026-12-13 22:28 UTC, `18087` dinlenmiyor (canlı konteynerlerle birlikte durmuş). Yeniden başlatılmadı.
+- Dev konteynerleri `generator-studio-dev-app/web` Exited (0), durma 2026-12-13 22:28 UTC, `18087` dinlenmiyor.
+- Canlı konteynerler `generator-studio-app/web` de Exited (0), durma 2026-12-13 22:30 UTC. `https://nfc.carimatik.com.tr` 502 veriyor. Sunucu (uptime 59 gün) ve disk/bellek normal; OOM yok. Yeniden başlatılmadı.
 
-**Doğrulanamayanlar:** PR #1'in GitHub durumu (`gh` yetkisi yok); 244 test ve migration durumu (konteyner kapalı, bugün çalıştırılmadı).
+**Doğrulananlar:** PR #1 GitHub'da açık taslak (`feature/integration` → `main`). **Doğrulanamayanlar:** 244 test ve migration durumu (konteyner kapalı, bugün çalıştırılmadı). GitHub `main` dalı hâlâ eski md'lere sahip.
 
-**Sıradaki adım:** Konteynerlerin açılıp açılmayacağı (kullanıcı); PR #1 için Android+NTAG testi.
+**Sıradaki adım:** Canlı 502 için karar (konteynerleri açmak onay gerektirir); PR #1 için Android+NTAG testi.
 
 ---
 
