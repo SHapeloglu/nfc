@@ -10,10 +10,10 @@ Bu dosya `/opt/generator-studio-dev` geliştirme kopyası içindir. Canlı kopya
 - Md denetimi: `README`, `CLAUDE`, `architect`, `task` içindeki eski commit, konteyner ve PR bilgileri düzeltildi.
 
 **Bulgular:**
-- Dev `.env` içinde `APP_URL=http://127.0.0.1:18086` (eski port; 18086 `/opt/ipad1vnc`'ye ait). Düzeltme kullanıcı onayı bekliyor.
+- Dev `.env` içinde `APP_URL=http://127.0.0.1:18086` vardı (eski port; 18086 `/opt/ipad1vnc`'ye ait). Kullanıcı onayıyla `18087` yapıldı, `config:clear` çalıştırıldı.
 - GitHub `main` (`5c1ee86`) md dosyaları eski; `feature/integration` güncel.
 
-**Sıradaki adım:** `APP_URL` kararı; PR #1 için Android+NTAG testi.
+**Sıradaki adım:** PR #1 için Android+NTAG testi.
 
 ---
 

@@ -44,7 +44,7 @@ curl -i http://127.0.0.1:18087/up
 - `.env` ve `.env.backup-*` dosyalarının değerleri md/git/zip'e yazılmaz; yalnız değişken adı geçer.
 - Yeni rota eklerken `// QR_..._ROUTES` ve `// QR_..._STORAGE` başlık satırlarını silme (bir araç kullanıyor olabilir; `web.php` başında not var).
 - Yönetici kontrolü `is_admin` ile denetleyicide yapılır; yeni yönetici uç noktası eklerken aynısını uygula.
-- Dev web portu `127.0.0.1:18087`, canlı `18085`; `18086` `/opt/ipad1vnc` projesine aittir, dev için kullanma. Port değişikliği kullanıcı kararıyla yapılır. **Dev `.env` içinde `APP_URL=http://127.0.0.1:18086` kalmış** (eski port; düzeltme kullanıcı onayıyla yapılır).
+- Dev web portu `127.0.0.1:18087`, canlı `18085`; `18086` `/opt/ipad1vnc` projesine aittir, dev için kullanma. Port değişikliği kullanıcı kararıyla yapılır. **Dev `.env` içinde `APP_URL=http://127.0.0.1:18086` kalmış** (eski port; 2026-12-17'de `18087` yapıldı).
 - Laravel Boost kurulum talimatı (aşağıdaki boilerplate) bu projede uygulanmadı; `composer.json` değişikliği yalnız kullanıcı kararıyla yapılır.
 
 ---
