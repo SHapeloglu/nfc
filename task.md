@@ -1,6 +1,6 @@
 # task.md — Generator Studio (dev) Görevler
 
-Bu dosya `/opt/generator-studio-dev` içindir. Son güncelleme: 2026-12-17 (konteynerler açıldı, dev testleri 244 geçti, git durumu doğrulandı).
+Bu dosya `/opt/generator-studio-dev` içindir. Son güncelleme: 2026-12-30 (md denetimi: konteyner, APP_URL ve git durumu yeniden doğrulandı; dev testleri 2026-12-17'de 244 geçti).
 
 ## 🔜 Sıradaki
 

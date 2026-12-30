@@ -134,3 +134,15 @@ Bu dosya `/opt/generator-studio-dev` geliştirme kopyası içindir. Canlı kopya
 
 - Md seti oluşturuldu, `CLAUDE.md` proje bilgisiyle güncellendi.
 - Bulgular: git yok, `.env.backup-*` gitignore dışı, örnek seviyesinde testler, yedek dosyaları.
+
+---
+
+## 2026-12-30 (md denetimi, düzeltme)
+
+**Yapılanlar:**
+- Contabo dev ve GitHub `feature/integration` (`ab80b8f`) md dosyaları birebir aynıydı; içlerindeki güncel olmayan ifadeler düzeltildi: `CLAUDE.md` HEAD ve `APP_URL` satırı, `README.md` son commit satırı, `task.md` güncelleme tarihi.
+- Doğrulananlar: dev ve canlı konteynerler 12 gündür `Up` (dev `healthy`); `https://nfc.carimatik.com.tr` 200; dev `127.0.0.1:18087/up` 200; dev `APP_URL` port 18087; PR #2 MERGED; PR #1 açık taslak.
+- GitHub `main` (`5c1ee86`) hâlâ eski md'lere sahip; `feature/integration`'ın 26 commit gerisinde. Güncelleme PR #1 birleştirmesiyle yapılacak.
+
+**Sıradaki adım:** PR #1 için Android+NTAG testi (APK ve Windows exe).
+
