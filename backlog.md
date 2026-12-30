@@ -1,6 +1,6 @@
 # backlog.md — Generator Studio (dev) Fikirler ve Teknik Borç
 
-Son güncelleme: 2026-11-11. Planlanmış işler `task.md` içinde.
+Son güncelleme: 2026-12-30 (madde içerikleri kod ile karşılaştırıldı). Planlanmış işler `task.md` içinde.
 
 ## Özellik fikirleri
 

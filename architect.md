@@ -1,6 +1,6 @@
 # architect.md — Generator Studio (dev) Mimarisi
 
-Laravel 13 + Filament 5 uygulaması; PHP-FPM ve nginx ayrı konteynerlerde, veritabanı ortak PostgreSQL sunucusu. Bu dosya `/opt/generator-studio-dev` geliştirme kopyasını anlatır (son kontrol: 2026-12-15).
+Laravel 13 + Filament 5 uygulaması; PHP-FPM ve nginx ayrı konteynerlerde, veritabanı ortak PostgreSQL sunucusu. Bu dosya `/opt/generator-studio-dev` geliştirme kopyasını anlatır (son kontrol: 2026-12-30; rota tablosu `route:list` ile karşılaştırıldı).
 
 ## Bileşenler
 
